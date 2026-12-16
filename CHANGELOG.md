@@ -6,6 +6,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/) e o vers
 ## [Não publicado]
 
 ### Corrigido
+- Suspender o cálculo e indicar os campos monetários inválidos.
 - Limpar a comparação quando custo e alienação ficam vazios ou zerados.
 
 ## [1.6.1] — 2026-11-02
