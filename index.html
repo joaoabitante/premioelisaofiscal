@@ -471,27 +471,32 @@ a.d-value:hover { text-decoration:underline; }
         <label>
           Custo de aquisição total
           <span class="hint">Preço pago na compra + custos da aquisição — em reais (R$)</span>
-          <span class="tax-prefix"><span>R$</span><input type="number" id="taxCusto" min="0" step="0.01" inputmode="decimal" placeholder="50.000,00" /></span>
+          <span class="tax-prefix"><span>R$</span><input type="number" id="taxCusto" aria-describedby="taxCustoError" min="0" step="0.01" inputmode="decimal" placeholder="50.000,00" /></span>
+          <span class="hint" id="taxCustoError" role="alert" hidden>Informe zero ou um valor positivo com até duas casas decimais.</span>
         </label>
         <label>
           Valor da alienação total
           <span class="hint">Total recebido na venda/troca (preço cheio, antes do IR) — em R$</span>
-          <span class="tax-prefix"><span>R$</span><input type="number" id="taxAlienacao" min="0" step="0.01" inputmode="decimal" placeholder="55.000,00" /></span>
+          <span class="tax-prefix"><span>R$</span><input type="number" id="taxAlienacao" aria-describedby="taxAlienacaoError" min="0" step="0.01" inputmode="decimal" placeholder="55.000,00" /></span>
+          <span class="hint" id="taxAlienacaoError" role="alert" hidden>Informe zero ou um valor positivo com até duas casas decimais.</span>
         </label>
         <label>
           Custos da operação
           <span class="hint">Taxas de trading, saque, rede etc. (deduzem o ganho) — em R$</span>
-          <span class="tax-prefix"><span>R$</span><input type="number" id="taxCustosOp" min="0" step="0.01" inputmode="decimal" value="0" /></span>
+          <span class="tax-prefix"><span>R$</span><input type="number" id="taxCustosOp" aria-describedby="taxCustosOpError" min="0" step="0.01" inputmode="decimal" value="0" /></span>
+          <span class="hint" id="taxCustosOpError" role="alert" hidden>Informe zero ou um valor positivo com até duas casas decimais.</span>
         </label>
         <label>
           Outras alienações de cripto no mesmo mês — só regime nacional
           <span class="hint">Soma das demais vendas/permutas no mês (isenção se o total ≤ R$&nbsp;35.000)</span>
-          <span class="tax-prefix"><span>R$</span><input type="number" id="taxOutrasMes" min="0" step="0.01" inputmode="decimal" value="0" /></span>
+          <span class="tax-prefix"><span>R$</span><input type="number" id="taxOutrasMes" aria-describedby="taxOutrasMesError" min="0" step="0.01" inputmode="decimal" value="0" /></span>
+          <span class="hint" id="taxOutrasMesError" role="alert" hidden>Informe zero ou um valor positivo com até duas casas decimais.</span>
         </label>
         <label>
           Prejuízos compensáveis no ano — só regime exterior
           <span class="hint">Perdas com aplicações no exterior no mesmo ano-calendário (Lei 14.754/2023) — em R$</span>
-          <span class="tax-prefix"><span>R$</span><input type="number" id="taxPrejuizos" min="0" step="0.01" inputmode="decimal" value="0" /></span>
+          <span class="tax-prefix"><span>R$</span><input type="number" id="taxPrejuizos" aria-describedby="taxPrejuizosError" min="0" step="0.01" inputmode="decimal" value="0" /></span>
+          <span class="hint" id="taxPrejuizosError" role="alert" hidden>Informe zero ou um valor positivo com até duas casas decimais.</span>
         </label>
         <label>
           Quantidade do ativo (opcional, p/ preencher com preços ao vivo)
@@ -1632,7 +1637,24 @@ function clearTaxResults() {
   $('taxCompare').hidden = true;
 }
 
+const taxMoneyFields = ['taxCusto', 'taxAlienacao', 'taxCustosOp', 'taxOutrasMes', 'taxPrejuizos'];
+
 function renderTax() {
+  let invalid = false;
+  for (const id of taxMoneyFields) {
+    const field = $(id);
+    const valid = field.validity.valid;
+    $(id + 'Error').hidden = valid;
+    if (valid) field.removeAttribute('aria-invalid');
+    else {
+      field.setAttribute('aria-invalid', 'true');
+      invalid = true;
+    }
+  }
+  if (invalid) {
+    clearTaxResults();
+    return;
+  }
   if (!(numInput('taxCusto') > 0 || numInput('taxAlienacao') > 0)) {
     clearTaxResults();
     return;
@@ -1766,10 +1788,10 @@ $('taxClear').addEventListener('click', () => {
   $('taxOutrasMes').value = '0';
   $('taxPrejuizos').value = '0';
   $('taxFillNote').hidden = true;
-  clearTaxResults();
+  renderTax();
 });
 // Recalcula ao digitar (sem gravar nada)
-for (const id of ['taxCusto', 'taxAlienacao', 'taxCustosOp', 'taxOutrasMes', 'taxPrejuizos']) {
+for (const id of taxMoneyFields) {
   $(id).addEventListener('input', () => {
     renderTax();
   });
