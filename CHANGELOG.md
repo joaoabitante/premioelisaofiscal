@@ -3,6 +3,11 @@
 Todas as mudanças relevantes do **Prêmio Cripto** são registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/) e o versionamento é [SemVer](https://semver.org/lang/pt-BR/).
 
+## [Não publicado]
+
+### Corrigido
+- Limpar a comparação quando custo e alienação ficam vazios ou zerados.
+
 ## [1.6.1] — 2026-11-02
 
 ### Corrigido

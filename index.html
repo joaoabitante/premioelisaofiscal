@@ -1625,7 +1625,18 @@ function updateTaxFxHint() {
     : 'Valores em <b style="color:var(--ink-2)">R$</b> (base do IR). O <b style="color:var(--ink-2)">$</b> (dólar) aparece ao lado quando o câmbio estiver disponível.';
 }
 
+function clearTaxResults() {
+  for (const id of ['taxNGanho', 'taxNTotalMes', 'taxNIsencao', 'taxNAliq', 'taxNIr', 'taxNLiq', 'taxEGanho', 'taxEBase', 'taxEIr', 'taxELiq']) {
+    setTaxText(id, '—');
+  }
+  $('taxCompare').hidden = true;
+}
+
 function renderTax() {
+  if (!(numInput('taxCusto') > 0 || numInput('taxAlienacao') > 0)) {
+    clearTaxResults();
+    return;
+  }
   updateTaxFxHint();
   const r = calcTaxRegimes({
     custo: numInput('taxCusto'),
@@ -1755,15 +1766,12 @@ $('taxClear').addEventListener('click', () => {
   $('taxOutrasMes').value = '0';
   $('taxPrejuizos').value = '0';
   $('taxFillNote').hidden = true;
-  for (const id of ['taxNGanho', 'taxNTotalMes', 'taxNIsencao', 'taxNAliq', 'taxNIr', 'taxNLiq', 'taxEGanho', 'taxEBase', 'taxEIr', 'taxELiq']) {
-    setTaxText(id, '—');
-  }
-  $('taxCompare').hidden = true;
+  clearTaxResults();
 });
 // Recalcula ao digitar (sem gravar nada)
 for (const id of ['taxCusto', 'taxAlienacao', 'taxCustosOp', 'taxOutrasMes', 'taxPrejuizos']) {
   $(id).addEventListener('input', () => {
-    if (numInput('taxCusto') > 0 || numInput('taxAlienacao') > 0) renderTax();
+    renderTax();
   });
 }
 
