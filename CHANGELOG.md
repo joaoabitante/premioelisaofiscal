@@ -6,6 +6,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/) e o vers
 ## [Não publicado]
 
 ### Corrigido
+- Sincronizar a página publicada com o HTML da raiz no build da Vercel. O site passa a receber as duas correções da calculadora.
 - Suspender o cálculo e indicar os campos monetários inválidos.
 - Limpar a comparação quando custo e alienação ficam vazios ou zerados.
 
