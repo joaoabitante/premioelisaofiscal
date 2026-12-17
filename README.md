@@ -53,8 +53,7 @@ Ativos: **BTC, ETH, SOL, XRP, USDT** (edite `ASSETS` em [src/exchanges.js](src/e
 ### 🔒 Versão anônima — arquivo único, 100% navegador
 
 Abra [index.html](index.html) com **duplo clique** — não precisa de Node, servidor nem instalação.
-É também o arquivo servido em hospedagens estáticas (**Cloudflare Pages**, GitHub Pages, Netlify):
-basta apontar o deploy para a raiz do repositório, sem etapa de build.
+O arquivo da raiz é a fonte da página. A Vercel publica a pasta `public/` e copia o `index.html` da raiz para ela a cada build. Para servir a mesma versão localmente com o servidor Node, mantenha `public/index.html` sincronizado com o original.
 Feita para não deixar rastro algum:
 
 - **Nada é gravado**: sem cookies, sem localStorage, sem banco, sem servidor — histórico, taxas e
