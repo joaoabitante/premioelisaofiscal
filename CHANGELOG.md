@@ -5,6 +5,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/) e o vers
 
 ## [Não publicado]
 
+- Distingue valores brutos e líquidos, taxas e horário da atualização.
+
 ### Corrigido
 - Sincronizar a página publicada com o HTML da raiz no build da Vercel. O site passa a receber as duas correções da calculadora.
 - Suspender o cálculo e indicar os campos monetários inválidos.

@@ -387,7 +387,7 @@ a.d-value:hover { text-decoration:underline; }
   <section class="card table-card">
     <div class="card-head">
       <h2>Preços e prêmios — <span id="tableAsset">BTC</span></h2>
-      <label class="net-toggle"><input type="checkbox" id="netToggle" /><span>Prêmio líquido (descontar taxas)</span></label>
+      <label class="net-toggle"><input type="checkbox" id="netToggle" /><span>Comparar com o prêmio líquido</span></label>
     </div>
     <div class="table-wrap">
       <table id="priceTable">
@@ -395,9 +395,9 @@ a.d-value:hover { text-decoration:underline; }
           <tr>
             <th>Exchange</th><th class="th-market">Mercado</th>
             <th class="num">Preço local</th><th class="num">Preço em USD</th>
-            <th class="num">Prêmio</th><th class="num col-net">Líquido</th>
+            <th class="num">Prêmio bruto</th><th class="num col-net">Prêmio líquido</th>
             <th class="num" title="Prêmio nas últimas 3 horas (acumulado nesta aba)">Tendência 3 h</th>
-            <th class="num">Atualizado</th><th>Status</th>
+            <th class="num">Atualizado (hora local)</th><th>Status</th>
           </tr>
         </thead>
         <tbody id="tbodyLocal">
@@ -413,7 +413,7 @@ a.d-value:hover { text-decoration:underline; }
         </tbody>
       </table>
     </div>
-    <p class="foot-note" id="netNote" hidden>Líquido = prêmio − taxa de trading local − taxa de trading da global de referência − taxa de saque. Edite em “Taxas”.</p>
+    <p class="foot-note" id="netNote" hidden>Do prêmio bruto são descontadas as taxas de negociação local e de referência e a taxa de saque local. Confira os percentuais em “Taxas”.</p>
     <p class="foot-note foot-warn" id="corsNote" hidden></p>
     <p class="foot-note">Algumas exchanges não permitem chamadas diretas do navegador (CORS) e só existem na <a href="https://github.com/joaoabitante/premioelisaofiscal" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">versão com servidor</a>: NovaDAX, Bitso, Bitfinex, bitFlyer, BtcTurk, Coinone, Luno, Buda e Bitstamp.</p>
   </section>
@@ -441,8 +441,8 @@ a.d-value:hover { text-decoration:underline; }
       <div class="alert-controls">
         <label>Avisar quando |prêmio| ≥ <input type="number" id="alertThreshold" min="0.1" step="0.1" value="2" /> %</label>
         <div class="tax-actions" style="margin:0">
-          <button class="btn" type="button" id="alertPreset5" title="Limiar 5% — útil p/ acompanhar prêmio Brasil de BTC/USDT">Preset 5% (Brasil)</button>
-          <button class="btn" type="button" id="alertPreset2" title="Limiar padrão 2%">Preset 2%</button>
+          <button class="btn" type="button" id="alertPreset5" title="Limiar 5% — útil p/ acompanhar prêmio Brasil de BTC/USDT">Usar 5%</button>
+          <button class="btn" type="button" id="alertPreset2" title="Limiar padrão 2%">Usar 2%</button>
         </div>
         <label class="check"><input type="checkbox" id="alertNotify" /> Notificação do navegador</label>
         <label class="check"><input type="checkbox" id="alertSound" checked /> Som</label>
@@ -1202,7 +1202,7 @@ function renderTable() {
     setPremiumCell(rc.cells.premium, pct);
     setPremiumCell(rc.cells.net, ex.kind === 'local' ? netPremium(ex, pct) : NaN);
     rc.cells.spark.innerHTML = ex.kind === 'local' ? sparkline(hist[asset][ex.id]) : '<span class="na">—</span>';
-    rc.cells.age.textContent = entry ? fmtAge(age) : '—';
+    rc.cells.age.textContent = entry ? fmtTime(entry.ts) + ' · ' + fmtAge(age) : '—';
 
     const corsMsg = 'Esta exchange bloqueia chamadas do navegador a partir desta origem (CORS). ' +
       'Os dados dela só estão disponíveis na versão com servidor do projeto.';
