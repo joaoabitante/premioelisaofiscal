@@ -1,5 +1,9 @@
 # 📋 Log de atualizações
 
+## 2026-12-29 · Documentação interna
+
+- O `AGENTS.md` orienta a distinguir resultados verificados, hipóteses e pendências nas respostas ao usuário.
+
 ## 2026-12-29 · Identidade visual
 
 - Atualiza o favicon e os ícones de atalho para facilitar a identificação em abas e favoritos.
