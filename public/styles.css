@@ -114,7 +114,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 18px 20px 40px; display: grid
 /* ── Tiles ──────────────────────────────────────────────────────────────── */
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 @media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
-.tile.tile-hero { border-color: rgba(57, 135, 229, 0.45); background: linear-gradient(180deg, rgba(57, 135, 229, 0.08), var(--surface) 70%); }
+.tile.tile-hero { border-color: rgba(57, 135, 229, 0.45); background:rgba(57, 135, 229, 0.08); }
 
 .tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 13px 16px; min-width: 0; }
 .tile-label { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
@@ -389,7 +389,7 @@ a.d-value:hover { text-decoration: underline; }
 
 /* ── Barra de progresso do ciclo de coleta ──────────────────────────────── */
 .poll-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: transparent; overflow: hidden; }
-.poll-progress > div { height: 100%; width: 100%; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, var(--accent), rgba(57, 135, 229, 0.4)); }
+.poll-progress > div { height: 100%; width: 100%; transform: scaleX(0); transform-origin: left; background:var(--accent); }
 
 /* ── Toasts de alerta ───────────────────────────────────────────────────── */
 .toasts { position: fixed; top: 68px; right: 16px; z-index: 50; display: grid; gap: 8px; max-width: min(340px, calc(100vw - 32px)); }
@@ -413,7 +413,7 @@ a.d-value:hover { text-decoration: underline; }
 .skel { position: relative; overflow: hidden; background: var(--surface-2); border-radius: 6px; color: transparent !important; }
 .skel::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  background:transparent;
   animation: shimmer 1.4s infinite;
 }
 @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }

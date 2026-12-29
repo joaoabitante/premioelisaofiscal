@@ -86,7 +86,7 @@
   --up:#0ca30c; --down:#e66767; --warn:#fab219; --accent:#3987e5;
 }
 * { box-sizing:border-box; }
-body { margin:0; background:var(--page); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; font-size:15px; line-height:1.45; }
+body { margin:0; background:var(--page); color:var(--ink); font-family:"Segoe UI",Arial,sans-serif; font-size:15px; line-height:1.45; }
 button { font-family:inherit; }
 
 .topbar { position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:10px 20px; background:rgba(13,13,13,.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--border); }
@@ -144,13 +144,13 @@ main { max-width:1280px; margin:0 auto; padding:18px 20px 40px; display:grid; ga
 .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
 @media (max-width:900px){ .tiles { grid-template-columns:repeat(2,1fr); } }
 .tile { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:13px 16px; min-width:0; }
-.tile.tile-hero { border-color:rgba(57,135,229,.45); background:linear-gradient(180deg,rgba(57,135,229,.08),var(--surface) 70%); }
+.tile.tile-hero { border-color:rgba(57,135,229,.45); background:rgba(57,135,229,.08); }
 .tile-label { color:var(--muted); font-size:12px; margin-bottom:4px; }
 .tile-value { font-size:24px; font-weight:650; }
 .tile-sub { color:var(--ink-2); font-size:12.5px; margin-top:2px; }
 .tile-value.pos { color:var(--up); } .tile-value.neg { color:var(--down); }
-.tile.tile-br { border-color:rgba(250,178,25,.4); background:linear-gradient(180deg,rgba(250,178,25,.07),var(--surface) 70%); }
-.tile.tile-br.hit { border-color:rgba(12,163,12,.5); background:linear-gradient(180deg,rgba(12,163,12,.1),var(--surface) 70%); }
+.tile.tile-br { border-color:rgba(250,178,25,.4); background:rgba(250,178,25,.07); }
+.tile.tile-br.hit { border-color:rgba(12,163,12,.5); background:rgba(12,163,12,.1); }
 .tile .tile-badge {
   display:inline-block; font-size:10px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
   padding:1px 7px; border-radius:999px; margin-bottom:4px;
@@ -311,7 +311,7 @@ a.d-value:hover { text-decoration:underline; }
 .copy-btn:hover { color:var(--ink); }
 
 .poll-progress { position:absolute; left:0; right:0; bottom:-1px; height:2px; overflow:hidden; }
-.poll-progress > div { height:100%; width:100%; transform:scaleX(0); transform-origin:left; background:linear-gradient(90deg,var(--accent),rgba(57,135,229,.4)); }
+.poll-progress > div { height:100%; width:100%; transform:scaleX(0); transform-origin:left; background:var(--accent); }
 
 .toasts { position:fixed; top:68px; right:16px; z-index:50; display:grid; gap:8px; max-width:min(340px,calc(100vw - 32px)); }
 .toast { background:var(--surface-2); border:1px solid rgba(250,178,25,.5); border-left:3px solid var(--warn); border-radius:10px; padding:10px 14px; font-size:13.5px; color:var(--ink); box-shadow:0 8px 24px rgba(0,0,0,.5); opacity:0; transform:translateX(12px); transition:opacity .3s,transform .3s; }
@@ -319,7 +319,7 @@ a.d-value:hover { text-decoration:underline; }
 .toast small { display:block; color:var(--muted); margin-top:2px; }
 
 .skel { position:relative; overflow:hidden; background:var(--surface-2); border-radius:6px; color:transparent !important; }
-.skel::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent); animation:shimmer 1.4s infinite; }
+.skel::after { content:""; position:absolute; inset:0; background:transparent; animation:shimmer 1.4s infinite; }
 @keyframes shimmer { 0%{transform:translateX(-100%);} 100%{transform:translateX(100%);} }
 .skel-tile { min-height:88px; }
 
@@ -348,7 +348,7 @@ a.d-value:hover { text-decoration:underline; }
     <span class="brand-bolt">⚡</span>
     <div>
       <h1>Prêmio Cripto</h1>
-      <small>arbitragem entre exchanges · 100% navegador · nada é gravado</small>
+      <small>Compare cotações entre corretoras. Os dados ficam só nesta sessão.</small>
     </div>
   </div>
   <nav class="asset-tabs" id="assetTabs" aria-label="Selecionar ativo"></nav>
@@ -369,11 +369,7 @@ a.d-value:hover { text-decoration:underline; }
     precisa de JavaScript. Ative o JavaScript no navegador para ver o painel de arbitragem.</div>
   </noscript>
   <div class="privacy-note">
-    <b>Modo anônimo:</b> este arquivo roda inteiro no seu navegador. Nenhum dado é gravado
-    (sem cookies, sem localStorage, sem servidor) — histórico, taxas e alertas vivem só nesta aba
-    e desaparecem ao fechá-la. A página só consegue se comunicar com as APIs públicas das exchanges
-    (bloqueio imposto pelo navegador via CSP). O que sai daqui são requisições HTTPS comuns do seu
-    IP — para ocultá-lo, use VPN ou Tor.
+    <b>Privacidade</b> · Histórico, taxas e alertas são apagados ao fechar esta aba. As corretoras recebem seu IP ao consultar preços. Para ocultá-lo, use VPN ou Tor.
   </div>
 
   <section class="tiles" id="tiles" aria-label="Resumo">
