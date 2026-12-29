@@ -28,3 +28,10 @@
 As regras operacionais completas de todos os projetos estão em `../AGENTS.md`
 (raiz da pasta mãe Projetos) e o catálogo em `../projetos.json`. Se este repo
 foi clonado fora da pasta mãe, este arquivo já cobre o essencial.
+
+## Interface e aceitação de tecnologia
+
+- Comece pelo TAM de Davis (1989). Deixe claro o que a pessoa consegue fazer, qual é o primeiro passo e como reconhecer o resultado.
+- Use cores sólidas, tipografia legível ligada à identidade do projeto e rótulos curtos em português. Evite degradês decorativos, fontes genéricas repetidas entre marcas e jargão. Preserve escalas de dados e ilustrações funcionais.
+- Aplique TAM2, TAM3 e UTAUT conforme o contexto. Mostre a utilidade para o trabalho real, reduza o esforço de aprendizado e ofereça ajuda no ponto de dúvida. Explique o tratamento de dados quando relevante.
+- Teste a tarefa principal no celular e no computador, com teclado, foco visível, contraste e mensagens de erro que indiquem como corrigir.

@@ -1,5 +1,9 @@
 # 📋 Log de atualizações
 
+## 2026-12-29 · Interface
+
+- Cores sólidas, revisão de legibilidade e orientação inicial para a tarefa principal.
+
 Todas as mudanças relevantes do **Prêmio Cripto** são registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/) e o versionamento é [SemVer](https://semver.org/lang/pt-BR/).
 
