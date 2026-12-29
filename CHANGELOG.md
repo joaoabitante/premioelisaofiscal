@@ -1,5 +1,9 @@
 # 📋 Log de atualizações
 
+## 2026-12-29 · Compartilhamento
+
+- Atualiza a imagem de 1200 × 630 pixels e as descrições para Open Graph e X.
+
 ## 2026-12-29 · Interface
 
 - Cores sólidas, revisão de legibilidade e orientação inicial para a tarefa principal.
